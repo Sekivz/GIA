@@ -1,0 +1,166 @@
+@model List<Dictionary<string, string>>
+@{
+    // Anulamos el layout por defecto para crear un Dashboard de pantalla completa
+    Layout = null; 
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GIA - Dashboard de Inventario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <style>
+        /* Paleta de colores inspirada en la imagen enviada */
+        body { background-color: #f4f7fe; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        /* Estilos del Menú Lateral (Sidebar) */
+        .sidebar { min-height: 100vh; background-color: #ffffff; width: 250px; }
+        .sidebar-brand { font-size: 1.5rem; font-weight: 800; color: #1e40af; padding: 1.5rem; letter-spacing: -0.5px; }
+        .nav-link { color: #64748b; font-weight: 600; margin: 0.2rem 1rem; border-radius: 0.5rem; padding: 0.75rem 1rem; transition: 0.3s; }
+        .nav-link:hover, .nav-link.active { background-color: #eff6ff; color: #2563eb; }
+        
+        /* Contenedor Principal */
+        .main-content { flex-grow: 1; padding: 2rem; }
+        .topbar { background-color: #ffffff; padding: 1rem 1.5rem; border-radius: 1rem; margin-bottom: 2rem; }
+        
+        /* Estilos de Tarjetas y Tablas */
+        .card { border: none; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .table th { border-bottom: 2px solid #f1f5f9; color: #64748b; font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.5px; padding-bottom: 1rem; }
+        .table td { vertical-align: middle; border-bottom: 1px solid #f1f5f9; color: #334155; font-weight: 500; }
+        
+        /* Estilos de Etiquetas (Badges) */
+        .badge-success-soft { background-color: #dcfce7; color: #166534; }
+        .badge-danger-soft { background-color: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body class="d-flex">
+
+    <div class="sidebar d-flex flex-column shadow-sm">
+        <div class="sidebar-brand d-flex align-items-center">
+            <i class="bi bi-box-seam-fill me-2 text-primary"></i> GIA
+        </div>
+        <ul class="nav flex-column mt-3">
+            <li class="nav-item">
+                <a href="#" class="nav-link active"><i class="bi bi-grid-1x2-fill me-3"></i> Dashboard</a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link"><i class="bi bi-box me-3"></i> Productos <span class="badge bg-secondary ms-2" style="font-size:0.6rem">Clase 2</span></a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link"><i class="bi bi-people me-3"></i> Proveedores</a>
+            </li>
+        </ul>
+        <div class="mt-auto p-4 text-center">
+            <p class="text-muted mb-1" style="font-size: 0.8rem;">Comercializadora Arica S.A.</p>
+        </div>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="topbar d-flex justify-content-between align-items-center shadow-sm">
+            <h4 class="mb-0 fw-bold" style="color: #1e293b;">Resumen de Inventario</h4>
+            <div class="d-flex align-items-center">
+                <div class="text-end me-3">
+                    <div class="fw-bold" style="color: #1e293b; font-size: 0.9rem;">Sergio Ceballos</div>
+                    <div class="text-muted" style="font-size: 0.75rem;">Administrador DBA</div>
+                </div>
+                <div class="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center shadow-sm" style="width: 42px; height: 42px; font-weight: bold; font-size: 1.1rem;">
+                    SC
+                </div>
+            </div>
+        </div>
+
+        @if (ViewBag.ConexionExitosa == true)
+        {
+            <div class="alert alert-success d-flex align-items-center shadow-sm border-0 rounded-4 mb-4 p-3" style="background-color: #d1fae5; color: #065f46;" role="alert">
+                <i class="bi bi-check-circle-fill fs-3 me-3"></i>
+                <div>
+                    <h6 class="alert-heading mb-1 fw-bold">Conexión Exitosa a MySQL</h6>
+                    <p class="mb-0" style="font-size: 0.85rem;">El sistema GIA se ha conectado correctamente a la base de datos local usando ADO.NET.</p>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-danger d-flex align-items-center shadow-sm border-0 rounded-4 mb-4 p-3" style="background-color: #fee2e2; color: #991b1b;" role="alert">
+                <i class="bi bi-exclamation-triangle-fill fs-3 me-3"></i>
+                <div>
+                    <h6 class="alert-heading mb-1 fw-bold">Error de Conexión</h6>
+                    <p class="mb-0" style="font-size: 0.85rem;">@ViewBag.Error</p>
+                </div>
+            </div>
+        }
+
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card p-3 d-flex flex-row align-items-center justify-content-between h-100">
+                    <div>
+                        <h6 class="text-muted mb-2 fw-semibold" style="font-size: 0.85rem;">Total Productos Creados</h6>
+                        <h2 class="fw-bold mb-0 text-dark">@(Model?.Count ?? 0)</h2>
+                        <small class="text-success fw-bold"><i class="bi bi-arrow-up-short"></i> Fase 1 Completada</small>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-4 d-flex align-items-center justify-content-center" style="width: 55px; height: 55px;">
+                        <i class="bi bi-box-seam fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-4">
+            <h5 class="fw-bold mb-4" style="color: #1e293b;">Stock Overview (Centralizado)</h5>
+            <div class="table-responsive">
+                <table class="table table-borderless table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-2">ID</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Precio Unitario</th>
+                            <th>Estado del Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Count > 0)
+                        {
+                            @foreach (var prod in Model)
+                            {
+                                <tr>
+                                    <td class="ps-2 text-muted fw-bold">#@prod["id"]</td>
+                                    <td class="fw-bold text-dark">@prod["nombre"]</td>
+                                    <td><span class="text-muted">@prod["categoria"]</span></td>
+                                    <td>$@string.Format("{0:N0}", Convert.ToInt32(prod["precio"]))</td>
+                                    <td>
+                                        @if (Convert.ToInt32(prod["stock"]) > 40)
+                                        {
+                                            <span class="badge badge-success-soft px-3 py-2 rounded-pill">@prod["stock"] unidades (Óptimo)</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-danger-soft px-3 py-2 rounded-pill">@prod["stock"] unidades (Bajo)</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-5">
+                                    <i class="bi bi-inbox fs-2 d-block mb-2 text-light"></i>
+                                    No hay registros en la base de datos de MySQL.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

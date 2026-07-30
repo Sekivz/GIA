@@ -1,0 +1,15 @@
+<div class="bg-white dark:bg-darkCard p-7 rounded-2xl border border-slate-200/60 dark:border-slate-700 shadow-sm space-y-6">
+    <div>
+        <h2 class="text-base font-bold">⚙️ Panel de Configuración e Identidad</h2>
+        <p class="text-xs text-slate-400 font-medium">Cambia de rol en tiempo real para verificar los permisos del software requerido por el docente[cite: 5].</p>
+    </div>
+
+    <!-- Simulador de Cambio de Credenciales para Pruebas de la Comisión -->
+    <div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-700 space-y-3">
+        <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide block">Simulador de Roles de Usuario</label>
+        <form action="/Stock/CambiarRol" method="POST" class="flex gap-2">
+            <button type="submit" name="nuevoRol" value="Admin" class="px-4 py-2 bg-indigo-600 text-white font-bold text-xs rounded-xl hover:bg-indigo-700 transition-all shadow-md shadow-indigo-100 dark:shadow-none">Activar Perfil Administrador</button>
+            <button type="submit" name="nuevoRol" value="Empleado" class="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl hover:bg-slate-300 dark:hover:bg-slate-600 transition-all">Activar Perfil Empleado</button>
+        </form>
+    </div>
+</div>

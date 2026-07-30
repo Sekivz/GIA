@@ -1,0 +1,72 @@
+@model List<GIA.Models.Producto>
+@{
+    ViewData["Title"] = "Tienda & Punto de Venta";
+}
+
+<div class="space-y-6">
+    <div class="flex justify-between items-center bg-slate-900 border border-slate-800 p-4 rounded-xl">
+        <div>
+            <h1 class="text-xl font-bold text-white tracking-tight">Tienda Agrícola</h1>
+            <p class="text-xs text-slate-400 mt-0.5">Catálogo de insumos y productos disponibles</p>
+        </div>
+        <div class="text-right text-xs bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-slate-300">
+            <i class="bi bi-truck text-emerald-400"></i> Despacho: <strong class="text-emerald-400">$2.500</strong> | <strong class="text-amber-400">¡GRATIS en compras sobre $10.000!</strong>
+        </div>
+    </div>
+
+    @if (TempData["ExitoVenta"] != null)
+    {
+        <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm flex items-center gap-2">
+            <i class="bi bi-check-circle-fill"></i> @TempData["ExitoVenta"]
+        </div>
+    }
+
+    @if (TempData["ErrorVenta"] != null)
+    {
+        <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm flex items-center gap-2">
+            <i class="bi bi-exclamation-triangle-fill"></i> @TempData["ErrorVenta"]
+        </div>
+    }
+
+    <!-- Grid de Productos -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @foreach (var p in Model)
+        {
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between shadow-lg">
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                            #PROD-@p.Id
+                        </span>
+                        <span class="text-xs text-slate-400 font-semibold">
+                            Stock: <strong class="@(p.Stock > 5 ? "text-slate-200" : "text-rose-400")">@p.Stock un.</strong>
+                        </span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-1">@p.Nombre</h3>
+                    <p class="text-lg font-extrabold text-emerald-400 mb-1">$@p.Precio.ToString("N0")</p>
+                    <p class="text-[11px] text-slate-400 mb-4">
+                        @(p.Precio >= 10000 ? "✓ Califica para Envío Gratis" : "+ $2.500 de despacho")
+                    </p>
+                </div>
+
+                <form asp-action="ProcesarVenta" method="post" class="space-y-3 pt-3 border-t border-slate-800">
+                    <input type="hidden" name="productoId" value="@p.Id" />
+                    
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 mb-1">Nombre Cliente</label>
+                        <input type="text" name="cliente" placeholder="Ej: Pedro Valdivia" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-emerald-500" />
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 mb-1">Cantidad</label>
+                        <input type="number" name="cantidad" value="1" min="1" max="@p.Stock" required class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-emerald-500" />
+                    </div>
+
+                    <button type="submit" @(p.Stock <= 0 ? "disabled" : "") class="w-full bg-emerald-500 hover:bg-emerald-600 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-bold py-2 rounded-lg text-xs transition-all flex justify-center items-center gap-2">
+                        <i class="bi bi-cart-check"></i> Comprar Producto
+                    </button>
+                </form>
+            </div>
+        }
+    </div>
+</div>

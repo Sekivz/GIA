@@ -1,0 +1,94 @@
+<div class="max-w-7xl mx-auto">
+    <div class="mb-8">
+        <h2 class="text-2xl font-black tracking-tight text-theme-main flex items-center gap-3">
+            <i class="bi bi-buildings-fill text-theme-accent"></i> Administración de Proveedores
+        </h2>
+        <p class="text-theme-muted text-sm mt-1">Gestiona el directorio de proveedores, empresas de transporte y clientes corporativos.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-1">
+            <div class="bg-theme-card border border-theme-border rounded-2xl p-6 shadow-sm">
+                <h5 class="font-bold text-theme-main mb-6 flex items-center gap-2">
+                    <i class="bi bi-person-vcard text-theme-accent"></i> Nuevo Contacto
+                </h5>
+                <form action="#" method="post" class="space-y-4">
+                    <div>
+                        <label class="text-[10px] font-black text-theme-muted uppercase tracking-wider mb-1 block">Empresa / Nombre</label>
+                        <input type="text" name="nombre" class="w-full bg-theme-input border border-theme-border text-theme-main rounded-xl px-4 py-2 focus:outline-none focus:border-theme-accent text-sm" placeholder="Ej. Fertilizantes del Norte S.A." required />
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-black text-theme-muted uppercase tracking-wider mb-1 block">Tipo de Entidad</label>
+                        <select name="tipo" class="w-full bg-theme-input border border-theme-border text-theme-main rounded-xl px-4 py-2 focus:outline-none focus:border-theme-accent text-sm">
+                            <option value="Proveedor">Proveedor Agrícola</option>
+                            <option value="Transporte">Empresa Logística / Transporte</option>
+                            <option value="Cliente">Cliente Mayorista</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-black text-theme-muted uppercase tracking-wider mb-1 block">Teléfono / Email</label>
+                        <input type="text" name="contacto" class="w-full bg-theme-input border border-theme-border text-theme-main rounded-xl px-4 py-2 focus:outline-none focus:border-theme-accent text-sm" placeholder="contacto@empresa.com" required />
+                    </div>
+                    <button type="button" class="w-full bg-theme-accent text-theme-accentText font-bold rounded-xl px-4 py-3 hover:bg-opacity-80 transition-all mt-4 shadow-lg shadow-theme-accent/30 text-sm" onclick="alert('Funcionalidad de guardado configurada para el backend.')">
+                        Guardar Registro
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2">
+            <div class="bg-theme-card border border-theme-border rounded-2xl shadow-sm overflow-hidden">
+                <div class="p-5 border-b border-theme-border flex justify-between items-center bg-theme-base/30">
+                    <h5 class="font-bold text-theme-main flex items-center gap-2 text-sm">
+                        <i class="bi bi-journal-bookmark-fill text-theme-accent"></i> Directorio Activo
+                    </h5>
+                    <div class="relative">
+                        <input type="text" placeholder="Buscar..." class="bg-theme-input border border-theme-border text-theme-main rounded-lg px-3 py-1 text-xs focus:outline-none focus:border-theme-accent pl-8">
+                        <i class="bi bi-search absolute left-2.5 top-1.5 text-theme-muted text-xs"></i>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-theme-base border-b border-theme-border text-[10px] font-black text-theme-muted uppercase tracking-wider">
+                                <th class="p-4">Empresa</th>
+                                <th class="p-4">Tipo</th>
+                                <th class="p-4">Contacto</th>
+                                <th class="p-4 text-right">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-theme-border text-sm">
+                            <tr class="hover:bg-theme-base/50 transition-colors">
+                                <td class="p-4 font-bold text-theme-main">Agro Semillas Chile</td>
+                                <td class="p-4"><span class="bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 px-2 py-1 rounded-md text-[10px] font-black uppercase tracking-wider">Proveedor</span></td>
+                                <td class="p-4 text-theme-muted font-mono text-xs">+56 9 1234 5678</td>
+                                <td class="p-4 text-right">
+                                    <button class="text-blue-500 hover:text-blue-600 bg-blue-500/10 p-2 rounded-lg mr-1"><i class="bi bi-pencil-square"></i></button>
+                                    <button class="text-rose-500 hover:text-rose-600 bg-rose-500/10 p-2 rounded-lg"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-theme-base/50 transition-colors">
+                                <td class="p-4 font-bold text-theme-main">Transportes Gómez & Cía</td>
+                                <td class="p-4"><span class="bg-amber-500/10 text-amber-500 border border-amber-500/20 px-2 py-1 rounded-md text-[10px] font-black uppercase tracking-wider">Logística</span></td>
+                                <td class="p-4 text-theme-muted font-mono text-xs">logistica@gomez.cl</td>
+                                <td class="p-4 text-right">
+                                    <button class="text-blue-500 hover:text-blue-600 bg-blue-500/10 p-2 rounded-lg mr-1"><i class="bi bi-pencil-square"></i></button>
+                                    <button class="text-rose-500 hover:text-rose-600 bg-rose-500/10 p-2 rounded-lg"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-theme-base/50 transition-colors">
+                                <td class="p-4 font-bold text-theme-main">Mercado Lo Valledor</td>
+                                <td class="p-4"><span class="bg-indigo-500/10 text-indigo-500 border border-indigo-500/20 px-2 py-1 rounded-md text-[10px] font-black uppercase tracking-wider">Mayorista</span></td>
+                                <td class="p-4 text-theme-muted font-mono text-xs">+56 2 2987 6543</td>
+                                <td class="p-4 text-right">
+                                    <button class="text-blue-500 hover:text-blue-600 bg-blue-500/10 p-2 rounded-lg mr-1"><i class="bi bi-pencil-square"></i></button>
+                                    <button class="text-rose-500 hover:text-rose-600 bg-rose-500/10 p-2 rounded-lg"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

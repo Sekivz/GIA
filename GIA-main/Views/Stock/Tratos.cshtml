@@ -1,0 +1,170 @@
+@{
+    ViewData["Title"] = "Tratos & POS Carrito";
+    var productos = ViewBag.Productos as List<GIA.Models.Producto> ?? new List<GIA.Models.Producto>();
+    var carrito = ViewBag.Carrito as List<GIA.Models.CarritoItem> ?? new List<GIA.Models.CarritoItem>();
+    var ventasList = ViewBag.VentasList as List<dynamic> ?? new List<dynamic>();
+    decimal totalCarrito = ViewBag.TotalCarrito ?? 0;
+}
+
+<div class="space-y-6">
+    <div>
+        <h1 class="text-2xl font-bold text-white tracking-tight">Punto de Venta & Tratos</h1>
+        <p class="text-xs text-slate-400 mt-1">Consola transaccional y checkout directo de insumos</p>
+    </div>
+
+    @if (TempData["ExitoVenta"] != null)
+    {
+        <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm flex items-center justify-between">
+            <div class="flex items-center gap-2"><i class="bi bi-check-circle-fill"></i> @TempData["ExitoVenta"]</div>
+        </div>
+    }
+    @if (TempData["ErrorVenta"] != null)
+    {
+        <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm flex items-center justify-between">
+            <div class="flex items-center gap-2"><i class="bi bi-exclamation-triangle-fill"></i> @TempData["ErrorVenta"]</div>
+        </div>
+    }
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Formulario e Historial (8 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+            <!-- Agregar al Carrito Form -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+                <h3 class="text-sm font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="bi bi-plus-circle-fill text-emerald-400"></i> Seleccionar Producto para la Venta
+                </h3>
+
+                <form asp-action="AgregarAlCarrito" method="post" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                    <input type="hidden" name="origen" value="Tratos" />
+                    
+                    <div class="md:col-span-7">
+                        <label class="block text-[11px] font-semibold text-slate-400 mb-1">Producto disponible</label>
+                        <select name="productoId" class="w-full bg-slate-950 border border-slate-800 text-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500">
+                            @if (productos.Count > 0)
+                            {
+                                foreach (var prod in productos)
+                                {
+                                    <option value="@prod.Id">@prod.Nombre — $@prod.Precio.ToString("N0") (Stock: @prod.Stock)</option>
+                                }
+                            }
+                            else
+                            {
+                                <option value="" disabled selected>No hay productos registrados (Agrega en Inventario)</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-slate-400 mb-1">Cantidad</label>
+                        <input type="number" name="cantidad" value="1" min="1" class="w-full bg-slate-950 border border-slate-800 text-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+                    </div>
+
+                    <div class="md:col-span-2 flex items-end">
+                        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-2 px-3 rounded-lg text-sm transition-all flex items-center justify-center gap-1">
+                            <i class="bi bi-cart-plus"></i> Añadir
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Historial -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+                <h3 class="text-sm font-bold text-white mb-4 pb-3 border-b border-slate-800 flex items-center gap-2">
+                    <i class="bi bi-receipt-cutoff text-emerald-400"></i> Historial de Ventas Confirmadas
+                </h3>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                                <th class="pb-3">N° ID</th>
+                                <th class="pb-3">Producto</th>
+                                <th class="pb-3">Cliente</th>
+                                <th class="pb-3 text-right">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/60 text-slate-300">
+                            @foreach (var v in ventasList)
+                            {
+                                <tr>
+                                    <td class="py-3 font-mono text-xs text-slate-500">#@v.Id</td>
+                                    <td class="py-3 font-medium text-white">@v.Producto</td>
+                                    <td class="py-3 text-slate-400">@v.Cliente</td>
+                                    <td class="py-3 text-right font-bold text-emerald-400">$@Convert.ToDecimal(v.Total).ToString("N0")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carrito Resumen Checkout (5 cols) -->
+        <div class="lg:col-span-5">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 sticky top-20">
+                <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-800">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i class="bi bi-basket2-fill text-emerald-400"></i> Carrito Actual
+                    </h3>
+                    <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        @carrito.Sum(c => c.Cantidad) ítems
+                    </span>
+                </div>
+
+                @if (carrito.Count == 0)
+                {
+                    <div class="py-10 text-center text-slate-500 text-sm">
+                        <i class="bi bi-cart-x text-3xl block mb-2 opacity-50"></i>
+                        El carrito está vacío.
+                    </div>
+                }
+                else
+                {
+                    <div class="space-y-3 mb-6">
+                        @foreach (var item in carrito)
+                        {
+                            <div class="flex justify-between items-center py-2 border-b border-slate-800/50">
+                                <div>
+                                    <p class="text-xs font-semibold text-white">@item.ProductoNombre</p>
+                                    <p class="text-[11px] text-slate-500">@item.Cantidad x $@item.Precio.ToString("N0")</p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-xs font-bold text-emerald-400">$@item.Subtotal.ToString("N0")</span>
+                                    <form asp-action="EliminarDelCarrito" method="post" class="inline">
+                                        <input type="hidden" name="productoId" value="@item.ProductoId" />
+                                        <input type="hidden" name="origen" value="Tratos" />
+                                        <button type="submit" class="text-slate-500 hover:text-rose-400 transition-colors"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="flex justify-between items-center py-3 my-3 border-y border-slate-800">
+                        <span class="text-xs font-semibold text-slate-400 uppercase">Total a Cobrar</span>
+                        <span class="text-2xl font-bold text-emerald-400">$@totalCarrito.ToString("N0")</span>
+                    </div>
+
+                    <form asp-action="ProcesarCarrito" method="post" class="space-y-4">
+                        <input type="hidden" name="origen" value="Tratos" />
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Nombre del Cliente / Empresa</label>
+                            <input type="text" name="cliente" required placeholder="Ej: Agrícola El Valle SpA" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+                        </div>
+
+                        <div class="flex items-center gap-2 p-3 rounded-lg bg-rose-500/5 border border-rose-500/20">
+                            <input type="checkbox" name="forzarRollback" value="true" id="checkRollbackPOS" class="rounded bg-slate-950 border-slate-700 text-rose-500 focus:ring-0" />
+                            <label for="checkRollbackPOS" class="text-xs font-medium text-rose-400 cursor-pointer">
+                                Simular Fallo (Rollback Transaccional)
+                            </label>
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-2.5 rounded-lg text-sm transition-all shadow-lg shadow-emerald-500/10">
+                            Confirmar & Procesar Venta
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

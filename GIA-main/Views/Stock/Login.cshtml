@@ -1,0 +1,107 @@
+@{
+    ViewData["Title"] = "Acceso al Sistema";
+}
+
+<div class="max-w-4xl mx-auto my-8">
+
+    @if (TempData["ExitoRegistro"] != null)
+    {
+        <div class="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm flex items-center gap-2">
+            <i class="bi bi-check-circle-fill text-lg"></i> @TempData["ExitoRegistro"]
+        </div>
+    }
+
+    @if (TempData["ErrorRegistro"] != null)
+    {
+        <div class="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm flex items-center gap-2">
+            <i class="bi bi-exclamation-triangle-fill text-lg"></i> @TempData["ErrorRegistro"]
+        </div>
+    }
+
+    @if (TempData["ErrorAcceso"] != null)
+    {
+        <div class="mb-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-sm flex items-center gap-2">
+            <i class="bi bi-shield-lock-fill text-lg"></i> @TempData["ErrorAcceso"]
+        </div>
+    }
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- FORMULARIO 1: INICIAR SESIÓN -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-emerald-500/10 text-emerald-400 p-3 rounded-xl border border-emerald-500/20">
+                        <i class="bi bi-box-arrow-in-right text-2xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-white">Iniciar Sesión</h2>
+                        <p class="text-xs text-slate-400">Ingresa con tus credenciales</p>
+                    </div>
+                </div>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="mb-4 p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs">
+                        <i class="bi bi-exclamation-triangle"></i> @ViewBag.Error
+                    </div>
+                }
+
+                <form asp-action="IniciarSesion" method="post" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Usuario</label>
+                        <input type="text" name="username" required placeholder="Ej: admin o juan" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-emerald-500" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Contraseña</label>
+                        <input type="password" name="password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-emerald-500" />
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-2.5 rounded-lg text-xs transition-all flex items-center justify-center gap-2 mt-4">
+                        <i class="bi bi-shield-check"></i> Ingresar
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- FORMULARIO 2: CREAR NUEVA CUENTA -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-blue-500/10 text-blue-400 p-3 rounded-xl border border-blue-500/20">
+                        <i class="bi bi-person-plus-fill text-2xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-white">Crear Nueva Cuenta</h2>
+                        <p class="text-xs text-slate-400">Registra un usuario Admin o Trabajador</p>
+                    </div>
+                </div>
+
+                <form asp-action="RegistrarCuenta" method="post" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Nombre Completo</label>
+                        <input type="text" name="nombre" required placeholder="Ej: Juan Pérez" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-blue-500" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Nombre de Usuario (Username)</label>
+                        <input type="text" name="username" required placeholder="Ej: jperez" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-blue-500" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Contraseña</label>
+                        <input type="password" name="password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-blue-500" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Rol / Permisos</label>
+                        <select name="rol" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-blue-500">
+                            <option value="Trabajador">Trabajador</option>
+                            <option value="Administrador">Administrador</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2.5 rounded-lg text-xs transition-all flex items-center justify-center gap-2 mt-4">
+                        <i class="bi bi-lock-fill"></i> Registrar y Encriptar
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,99 @@
+@model List<GIA.Models.Producto>
+@{
+    ViewData["Title"] = "Gestión de Inventario (CRUD)";
+}
+
+<div class="space-y-6">
+    <div class="flex justify-between items-center">
+        <div>
+            <h1 class="text-2xl font-bold text-white">Administración de Inventario (CRUD)</h1>
+            <p class="text-xs text-slate-400 mt-1">Sección exclusiva para Administradores</p>
+        </div>
+    </div>
+
+    @if (TempData["ExitoInventario"] != null)
+    {
+        <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm">
+            <i class="bi bi-check-circle-fill"></i> @TempData["ExitoInventario"]
+        </div>
+    }
+
+    <!-- CREAR PRODUCTO -->
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg">
+        <h2 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+            <i class="bi bi-plus-circle text-emerald-400"></i> [C] - Agregar Producto
+        </h2>
+        <form asp-action="AddProducto" method="post" class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Nombre Producto</label>
+                <input type="text" name="nombre" required placeholder="Ej: Úrea Agrícola 50kg" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Categoría ID</label>
+                <input type="number" name="categoriaId" value="1" min="1" required class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Stock Inicial</label>
+                <input type="number" name="stock" value="10" min="1" required class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Precio ($)</label>
+                <input type="number" name="precio" value="15000" min="100" required class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div class="sm:col-span-4 flex justify-end">
+                <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-5 py-2 rounded-lg text-xs transition-all">
+                    Guardar Producto
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- TABLA CRUD (READ, UPDATE, DELETE) -->
+    <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-lg">
+        <div class="p-4 bg-slate-950 border-b border-slate-800 font-bold text-sm text-slate-200">
+            [R/U/D] - Lista de Productos y Acciones de Edición
+        </div>
+        <table class="w-full text-left text-xs">
+            <thead class="bg-slate-950 text-slate-400 font-semibold border-b border-slate-800">
+                <tr>
+                    <th class="p-4">ID</th>
+                    <th class="p-4">Nombre Producto</th>
+                    <th class="p-4">Stock</th>
+                    <th class="p-4">Precio ($)</th>
+                    <th class="p-4 text-center">Acciones (Editar / Eliminar)</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 text-slate-300">
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td class="p-4 font-mono text-emerald-400">#PROD-@p.Id</td>
+                        <td class="p-2">
+                            <input form="form-edit-@p.Id" type="text" name="nombre" value="@p.Nombre" required class="bg-slate-950 border border-slate-800 text-white px-2 py-1.5 rounded w-full text-xs" />
+                        </td>
+                        <td class="p-2">
+                            <input form="form-edit-@p.Id" type="number" name="stock" value="@p.Stock" required class="bg-slate-950 border border-slate-800 text-white px-2 py-1.5 rounded w-20 text-xs" />
+                        </td>
+                        <td class="p-2">
+                            <input form="form-edit-@p.Id" type="number" name="precio" value="@p.Precio" required class="bg-slate-950 border border-slate-800 text-white px-2 py-1.5 rounded w-28 text-xs" />
+                        </td>
+                        <td class="p-2 flex justify-center items-center gap-2">
+                            <form id="form-edit-@p.Id" asp-action="EditarProducto" method="post">
+                                <input type="hidden" name="id" value="@p.Id" />
+                                <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-1.5 rounded text-xs transition-all flex items-center gap-1">
+                                    <i class="bi bi-pencil-square"></i> Guardar
+                                </button>
+                            </form>
+                            <form asp-action="EliminarProducto" method="post" onsubmit="return confirm('¿Seguro de eliminar este producto?');">
+                                <input type="hidden" name="id" value="@p.Id" />
+                                <button type="submit" class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-3 py-1.5 rounded text-xs transition-all flex items-center gap-1">
+                                    <i class="bi bi-trash"></i> Borrar
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
